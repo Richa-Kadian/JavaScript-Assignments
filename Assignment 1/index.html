@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal Portfolio of Richa Kadian - AI & ML Engineer, Full Stack Developer, Python & Java Developer.">
+    <meta name="keywords" content="Richa Kadian, Portfolio, AI Engineer, ML Engineer, Web Developer, Full Stack Developer, Chitkara University">
+    <meta name="author" content="Richa Kadian">
+
+    <title>Richa Kadian | AI & ML Engineer | Personal Portfolio</title>
+
+    <!-- Google Fonts - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons CDN (v6.6.0) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Bootstrap 5 CSS CDN (v5.3.7 for Grid & Responsiveness) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom Glassmorphism Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ==========================================
+         SCROLL PROGRESS BAR & PARTICLE CANVAS
+         ========================================== -->
+    <div id="scroll-progress-bar" title="Scroll Progress"></div>
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- ==========================================
+         STICKY GLASS NAVIGATION BAR
+         ========================================== -->
+    <header>
+        <nav class="navbar navbar-expand-lg fixed-top glass-nav" id="main-nav">
+            <div class="container">
+                <!-- Modern Initials Logo (RK) -->
+                <a class="navbar-brand logo-badge d-flex align-items-center" href="#home">
+                    <span class="logo-box">RK</span>
+                    <span class="logo-name ms-2">Richa Kadian</span>
+                </a>
+
+                <!-- Responsive Navbar Toggler for Mobile -->
+                <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="toggler-icon"><i class="fas fa-bars"></i></span>
+                </button>
+
+                <!-- Navigation Links -->
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#achievements">Achievements</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#certificates">Certificates</a></li>
+                        <li class="nav-item"><a class="nav-link nav-btn-highlight" href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- ==========================================
+         HERO SECTION
+         ========================================== -->
+    <section id="home" class="hero-section d-flex align-items-center">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+                
+                <!-- Hero Left Column: Greeting, Dynamic Typing & Buttons -->
+                <div class="col-lg-7 col-md-12 hero-text-col reveal">
+                    <div class="hero-badge mb-3">
+                        <span class="pulse-dot"></span> Welcome to my Official Portfolio
+                    </div>
+                    <h3 class="hero-subtitle mb-2">Hello, I'm</h3>
+                    <h1 class="hero-title mb-3">Richa Kadian</h1>
+                    
+                    <!-- Typing Animation Container -->
+                    <div class="typing-container mb-4">
+                        <span class="static-prefix">I am a </span>
+                        <span id="typing-text" class="typing-text"></span>
+                        <span class="cursor">&nbsp;</span>
+                    </div>
+
+                    <p class="hero-description mb-4">
+                        Passionate Computer Science student specializing in Artificial Intelligence & Machine Learning at Chitkara University. 
+                        Dedicated to creating intelligent web platforms, innovative deep learning models, and scalable full-stack applications.
+                    </p>
+
+                    <!-- 4 Call to Action Buttons -->
+                    <div class="hero-buttons d-flex flex-wrap gap-3 mb-4">
+                        <a href="resume.pdf" download="Richa_Kadian_Resume.pdf" class="btn btn-glass-primary ripple-btn">
+                            <i class="fas fa-download me-2"></i>Download Resume
+                        </a>
+                        <a href="#projects" class="btn btn-glass-secondary ripple-btn">
+                            <i class="fas fa-laptop-code me-2"></i>View Projects
+                        </a>
+                        <a href="#contact" class="btn btn-glass-accent ripple-btn">
+                            <i class="fas fa-briefcase me-2"></i>Hire Me
+                        </a>
+                        <a href="#contact" class="btn btn-glass-outline ripple-btn">
+                            <i class="fas fa-envelope me-2"></i>Contact Me
+                        </a>
+                    </div>
+
+                    <!-- Social Icons Bar -->
+                    <div class="hero-socials d-flex align-items-center gap-3">
+                        <span class="social-label text-muted">Connect:</span>
+                        <a href="https://github.com" target="_blank" rel="noopener" class="social-icon-btn" aria-label="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-icon-btn" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://leetcode.com" target="_blank" rel="noopener" class="social-icon-btn" aria-label="LeetCode">
+                            <i class="fas fa-code"></i>
+                        </a>
+                        <a href="mailto:richakadian@example.com" class="social-icon-btn" aria-label="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Right Column: Glowing Circular Floating Profile Picture -->
+                <div class="col-lg-5 col-md-12 text-center hero-img-col reveal">
+                    <div class="profile-avatar-wrapper">
+                        <div class="profile-glow-ring"></div>
+                        <div class="profile-img-container">
+                            <img src="profile.jpg" alt="Richa Kadian Profile Picture" class="profile-img img-fluid" id="hero-profile-img">
+                        </div>
+                        <div class="floating-badge badge-top-right">
+                            <i class="fas fa-brain text-purple me-2"></i>AI &amp; ML
+                        </div>
+                        <div class="floating-badge badge-bottom-left">
+                            <i class="fas fa-code text-blue me-2"></i>Full Stack
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+         ABOUT ME SECTION
+         ========================================== -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="section-header text-center mb-5 reveal">
+                <span class="sub-heading">Get To Know Me</span>
+                <h2 class="main-heading">About Me</h2>
+                <div class="heading-line"></div>
+            </div>
+
+            <div class="row align-items-center gy-4">
+                <!-- Left Column: Photograph Card -->
+                <div class="col-lg-5 col-md-12 reveal">
+                    <div class="glass-card about-img-card text-center p-4">
+                        <div class="about-photo-frame mb-3">
+                            <img src="profile.jpg" alt="Richa Kadian - About Photo" class="img-fluid rounded-4">
+                        </div>
+                        <h4 class="text-white mb-1">Richa Kadian</h4>
+                        <p class="text-accent mb-0 font-monospace">BE CSE (AI &amp; ML Specialist)</p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Biography & Highlight Cards -->
+                <div class="col-lg-7 col-md-12 reveal">
+                    <div class="about-content">
+                        <h3 class="text-gradient mb-3">Transforming Complex Challenges into Intelligent Digital Solutions</h3>
+                        <p class="text-secondary-custom mb-3">
+                            I am a third-year Computer Science Engineering student specializing in Artificial Intelligence and Machine Learning at <strong>Chitkara University</strong>. 
+                            My academic journey is fueled by a passion for solving intricate algorithmic problems, designing efficient web applications, and building AI-driven solutions that drive real-world impact.
+                        </p>
+                        <p class="text-secondary-custom mb-4">
+                            With a strong foundation in Data Structures &amp; Algorithms (Java &amp; Python), Web Technologies, and Machine Learning Frameworks (TensorFlow, Scikit-Learn), I thrive on converting conceptual ideas into clean, functional, and user-centric software products.
+                        </p>
+
+                        <!-- 4 Highlight Small Cards -->
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <div class="glass-card mini-info-card p-3 d-flex align-items-center">
+                                    <div class="card-icon-box text-blue me-3">
+                                        <i class="fas fa-graduation-cap fa-2x"></i>
+                                    </div>
+                                    <div>
+                                        <span class="card-mini-title">Degree</span>
+                                        <h6 class="card-mini-val mb-0">BE CSE (AI &amp; ML)</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="glass-card mini-info-card p-3 d-flex align-items-center">
+                                    <div class="card-icon-box text-purple me-3">
+                                        <i class="fas fa-university fa-2x"></i>
+                                    </div>
+                                    <div>
+                                        <span class="card-mini-title">University</span>
+                                        <h6 class="card-mini-val mb-0">Chitkara University</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="glass-card mini-info-card p-3 d-flex align-items-center">
+                                    <div class="card-icon-box text-pink me-3">
+                                        <i class="fas fa-robot fa-2x"></i>
+                                    </div>
+                                    <div>
+                                        <span class="card-mini-title">Specialization</span>
+                                        <h6 class="card-mini-val mb-0">AI Enthusiast</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="glass-card mini-info-card p-3 d-flex align-items-center">
+                                    <div class="card-icon-box text-cyan me-3">
+                                        <i class="fas fa-code-branch fa-2x"></i>
+                                    </div>
+                                    <div>
+                                        <span class="card-mini-title">Focus</span>
+                                        <h6 class="card-mini-val mb-0">Web Developer</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+         SKILLS SECTION
+         ========================================== -->
+    <section id="skills" class="section-padding">
+        <div class="container">
+            <div class="section-header text-center mb-5 reveal">
+                <span class="sub-heading">My Technical Stack</span>
+                <h2 class="main-heading">Skills &amp; Expertise</h2>
+                <div class="heading-line"></div>
+            </div>
+
+            <!-- 12 Glowing Skill Cards Grid -->
+            <div class="row g-4 justify-content-center">
+                <!-- Skill 1: HTML5 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+                    <div class="glass-card skill-card p-4 text-center">
+                        <div class="skill-icon text-orange mb-3"><i class="fab fa-html5 fa-3x"></i></div>
+                        <h5 class="skill-name">HTML5</h5>
+                        <span class="skill-badge">Advanced</span>
+                    </div>
+                </div>
+                <!-- Skill 2: CSS3 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+                    <div class="glass-card skill-card p-4 text-center">
+                        <div class="skill-icon text-blue mb-3"><i class="fab fa-css3-alt fa-3x"></i></div>
+                        <h5 class="skill-name">CSS3</h5>
+                        <span class="skill-badge">Advanced</span>
+                    </div>
+                </div>
+                <!-- Skill 3: JavaScript -->
+                <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+                    <div class="glass-card skill-card p-4 text-center">
+                        <div class="skill-icon text-yellow mb-3"><i class="fab fa-js-square fa-3x"></i></div>
+                        <h5 class="skill-name">JavaScript</h5>
+                        <span class="skill-badge">Intermediate</span>
+                    </div>
+                </div>
+                <!-- Skill 4: Bootstrap -->
+                <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+                    <div class="glass-card skill-card p-4 text-center">
+                        <div class="skill-icon text-purple mb-3"><i class="fab fa-bootstrap fa-3x"></i></div>
+                        <h5 class="skill-name">Bootstrap 5</h5>
+                        <span class="skill-badge">Advanced</span>
+                    </div>
+                </div>
+                <!-- Skill 5: Python -->
+                <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+                    <div class="glass-card skill-card p-4 text-center">
+                        <div class="skill-icon text-cyan mb-3"><i class="fab fa-python fa-3x"></i></div>
+                        <h5 class="skill-name">Python</h5>
+                        <span class="skill-badge">Advanced</span>
+                    </div>
+                </div>
+                <!-- Skill 6: Java -->
+                <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+                    <div class="glass-card skill-card p-4 text-center">
+                        <div class="skill-icon text-red mb-3"><i class="fab fa-java fa-3x"></i></div>
+                        <h5 class="skill-name">Java</h5>
+                        <span class="skill-badge">Intermediate</span>
+                    </div>
+                </div>
+                <!-- Skill 7: TensorFlow -->
+                <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+                    <div class="glass-card skill-card p-4 text-center">
+                        <div class="skill-icon text-orange mb-3"><i class="fas fa-brain fa-3x"></i></div>
+                        <h5 class="skill-name">TensorFlow</h5>
+                        <span class="skill-badge">Intermediate</span>
+                    </div>
+                </div>
+                <!-- Skill 8: Django -->
+                <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+                    <div class="glass-card skill-card p-4 text-center">
+                        <div class="skill-icon text-green mb-3"><i class="fas fa-cubes fa-3x"></i></div>
+                        <h5 class="skill-name">Django</h5>
+                        <span class="skill-badge">Intermediate</span>
+                    </div>
+                </div>
+                <!-- Skill 9: Flask -->
+                <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+                    <div class="glass-card skill-card p-4 text-center">
+                        <div class="skill-icon text-muted-icon mb-3"><i class="fas fa-pepper-hot fa-3x"></i></div>
+                        <h5 class="skill-name">Flask</h5>
+                        <span class="skill-badge">Intermediate</span>
+                    </div>
+                </div>
+                <!-- Skill 10: Git -->
+                <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+                    <div class="glass-card skill-card p-4 text-center">
+                        <div class="skill-icon text-red mb-3"><i class="fab fa-git-alt fa-3x"></i></div>
+                        <h5 class="skill-name">Git</h5>
+                        <span class="skill-badge">Advanced</span>
+                    </div>
+                </div>
+                <!-- Skill 11: GitHub -->
+                <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+                    <div class="glass-card skill-card p-4 text-center">
+                        <div class="skill-icon text-white mb-3"><i class="fab fa-github fa-3x"></i></div>
+                        <h5 class="skill-name">GitHub</h5>
+                        <span class="skill-badge">Advanced</span>
+                    </div>
+                </div>
+                <!-- Skill 12: SQL -->
+                <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+                    <div class="glass-card skill-card p-4 text-center">
+                        <div class="skill-icon text-blue mb-3"><i class="fas fa-database fa-3x"></i></div>
+                        <h5 class="skill-name">SQL</h5>
+                        <span class="skill-badge">Intermediate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+         EDUCATION SECTION (ANIMATED TIMELINE)
+         ========================================== -->
+    <section id="education" class="section-padding">
+        <div class="container">
+            <div class="section-header text-center mb-5 reveal">
+                <span class="sub-heading">Academic Qualification</span>
+                <h2 class="main-heading">Education Journey</h2>
+                <div class="heading-line"></div>
+            </div>
+
+            <!-- Vertical Animated Timeline -->
+            <div class="timeline-wrapper">
+                <div class="timeline-line"></div>
+
+                <!-- Timeline Item 1: BE CSE -->
+                <div class="timeline-item left-item reveal">
+                    <div class="timeline-dot"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="glass-card timeline-content p-4">
+                        <span class="timeline-badge">2024 - Present</span>
+                        <h4 class="timeline-title text-white">BE Computer Science Engineering</h4>
+                        <h6 class="timeline-subtitle text-accent">Specialization in AI &amp; Machine Learning</h6>
+                        <p class="timeline-institution mb-2"><i class="fas fa-university me-2"></i>Chitkara University, Punjab</p>
+                        <p class="timeline-text text-secondary-custom">
+                            Focusing on Machine Learning algorithms, Deep Learning models, Data Structures &amp; Algorithms, Operating Systems, Database Management Systems, and Object-Oriented Software Design.
+                        </p>
+                        <div class="timeline-gpa text-green"><i class="fas fa-award me-1"></i>CGPA: <strong>9.2 / 10</strong></div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2: Class XII -->
+                <div class="timeline-item right-item reveal">
+                    <div class="timeline-dot"><i class="fas fa-school"></i></div>
+                    <div class="glass-card timeline-content p-4">
+                        <!-- <span class="timeline-badge">2022 - 2023</span> -->
+                        <h4 class="timeline-title text-white">Senior Secondary School (Class XII)</h4>
+                        <h6 class="timeline-subtitle text-cyan">Non-Medical Science Stream</h6>
+                        <p class="timeline-institution mb-2"><i class="fas fa-school me-2"></i>CBSE Board</p>
+                        <p class="timeline-text text-secondary-custom">
+                            Studied Physics, Chemistry And Mathematics.
+                        </p>
+                        <div class="timeline-gpa text-cyan"><i class="fas fa-star me-1"></i>Aggregate Score: <strong>85%</strong></div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3: Class X -->
+                <div class="timeline-item left-item reveal">
+                    <div class="timeline-dot"><i class="fas fa-book-open"></i></div>
+                    <div class="glass-card timeline-content p-4">
+                        <!-- <span class="timeline-badge">2020 - 2021</span> -->
+                        <h4 class="timeline-title text-white">High School Education (Class X)</h4>
+                        <h6 class="timeline-subtitle text-purple">General Science &amp; Mathematics</h6>
+                        <p class="timeline-institution mb-2"><i class="fas fa-school me-2"></i>HBSE Board</p>
+                        <p class="timeline-text text-secondary-custom">
+                            Completed foundational secondary education with distinction across all core subjects and active participation in science olympiads.
+                        </p>
+                        <div class="timeline-gpa text-purple"><i class="fas fa-trophy me-1"></i>Aggregate Score: <strong>95%</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+         PROJECTS SECTION
+         ========================================== -->
+    <section id="projects" class="section-padding">
+        <div class="container">
+            <div class="section-header text-center mb-5 reveal">
+                <span class="sub-heading">Featured Portfolio Work</span>
+                <h2 class="main-heading">My Projects</h2>
+                <div class="heading-line"></div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="row g-4">
+                <!-- Project 1: SurakshaSetu -->
+                <div class="col-lg-6 col-md-12 reveal">
+                    <div class="glass-card project-card h-100 d-flex flex-column">
+                        <div class="project-img-box">
+                            <img src="assets/surakshasetu.svg" alt="SurakshaSetu Project Thumbnail" class="img-fluid project-img">
+                            <div class="project-overlay d-flex align-items-center justify-content-center gap-3">
+                                <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-icon-overlay" title="GitHub Code"><i class="fab fa-github"></i></a>
+                                <a href="#" class="btn btn-icon-overlay" title="Live Preview"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4 d-flex flex-column flex-grow-1">
+                            <h3 class="project-title text-white mb-2">SurakshaSetu</h3>
+                            <p class="project-desc text-secondary-custom mb-3">
+                                AI-powered Disaster Management and Rescue System utilizing Django, Google Gemini AI API, and YOLOv8 computer vision model to detect victims in flood/earthquake imagery and optimize rescue team dispatch.
+                            </p>
+                            <!-- Tech Stack Pills -->
+                            <div class="project-tech-tags d-flex flex-wrap gap-2 mb-4 mt-auto">
+                                <span class="tech-tag">Django</span>
+                                <span class="tech-tag">YOLOv8</span>
+                                <span class="tech-tag">Gemini AI</span>
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Bootstrap</span>
+                            </div>
+                            <!-- Card Action Buttons -->
+                            <div class="project-actions d-flex gap-2">
+                                <a href="https://github.com/Richa-Kadian/Disaster-Managment-Updated" target="_blank" rel="noopener" class="btn btn-glass-secondary btn-sm flex-fill">
+                                    <i class="fab fa-github me-2"></i>GitHub Repo
+                                </a>
+                                <a href="#" class="btn btn-glass-primary btn-sm flex-fill">
+                                    <i class="fas fa-play me-2"></i>Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Ride Hailing Fare Surge Prediction -->
+                <div class="col-lg-6 col-md-12 reveal">
+                    <div class="glass-card project-card h-100 d-flex flex-column">
+                        <div class="project-img-box">
+                            <img src="assets/ride-hailing.png" alt="Ride Hailing Fare Surge Prediction" class="img-fluid project-img">
+
+                <div class="project-overlay d-flex align-items-center justify-content-center gap-3">
+
+                    <a href="https://github.com/Richa-Kadian/ride-hailing-fare-surge-prediction"
+                    target="_blank"
+                    rel="noopener"
+                    class="btn btn-icon-overlay"
+                    title="GitHub Code">
+
+                        <i class="fab fa-github"></i>
+
+                    </a>
+
+                    <a href="#"
+                    class="btn btn-icon-overlay"
+                    title="Live Preview">
+
+                        <i class="fas fa-external-link-alt"></i>
+
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="project-body p-4 d-flex flex-column flex-grow-1">
+
+                <h3 class="project-title text-white mb-2">
+                    Ride Hailing Fare Surge Prediction
+                </h3>
+
+                <p class="project-desc text-secondary-custom mb-3">
+                    Machine Learning project that predicts ride-hailing fare surge prices using historical ride data. The project includes data preprocessing, exploratory data analysis (EDA), feature engineering, model training, and performance evaluation to help estimate dynamic fare pricing.
+                </p>
+
+                <!-- Tech Stack Pills -->
+
+                <div class="project-tech-tags d-flex flex-wrap gap-2 mb-4 mt-auto">
+
+                    <span class="tech-tag">Python</span>
+
+                    <span class="tech-tag">Machine Learning</span>
+
+                    <span class="tech-tag">Pandas</span>
+
+                    <span class="tech-tag">Scikit-learn</span>
+
+                    <span class="tech-tag">Matplotlib</span>
+
+                </div>
+
+                <!-- Card Action Buttons -->
+
+                <div class="project-actions d-flex gap-2">
+
+                    <a href="https://github.com/Richa-Kadian/ride-hailing-fare-surge-prediction"
+                    target="_blank"
+                    rel="noopener"
+                    class="btn btn-glass-secondary btn-sm flex-fill">
+
+                        <i class="fab fa-github me-2"></i>
+                        GitHub Repo
+
+                    </a>
+
+                    <a href="#"
+                    class="btn btn-glass-primary btn-sm flex-fill">
+
+                        <i class="fas fa-play me-2"></i>
+                        Live Demo
+
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+                <!-- Project 3: Recipe Website -->
+                <div class="col-lg-6 col-md-12 reveal">
+                    <div class="glass-card project-card h-100 d-flex flex-column">
+                        <div class="project-img-box">
+                            <img src="assets/recipe.svg" alt="Recipe Finder Project Thumbnail" class="img-fluid project-img">
+                            <div class="project-overlay d-flex align-items-center justify-content-center gap-3">
+                                <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-icon-overlay" title="GitHub Code"><i class="fab fa-github"></i></a>
+                                <a href="#" class="btn btn-icon-overlay" title="Live Preview"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4 d-flex flex-column flex-grow-1">
+                            <h3 class="project-title text-white mb-2">Smart Recipe Finder</h3>
+                            <p class="project-desc text-secondary-custom mb-3">
+                                Full-stack culinary web app built with Django featuring ingredient-based recipe recommendations, dynamic nutritional calculator, and an integrated AI chatbot assistant for cooking queries.
+                            </p>
+                            <!-- Tech Stack Pills -->
+                            <div class="project-tech-tags d-flex flex-wrap gap-2 mb-4 mt-auto">
+                                <span class="tech-tag">Django</span>
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">AI Chatbot</span>
+                                <span class="tech-tag">SQLite</span>
+                                <span class="tech-tag">Vanilla JS</span>
+                            </div>
+                            <!-- Card Action Buttons -->
+                            <div class="project-actions d-flex gap-2">
+                                <a href="https://github.com/Richa-Kadian/MyRecipe-Project" target="_blank" rel="noopener" class="btn btn-glass-secondary btn-sm flex-fill">
+                                    <i class="fab fa-github me-2"></i>GitHub Repo
+                                </a>
+                                <a href="#" class="btn btn-glass-primary btn-sm flex-fill">
+                                    <i class="fas fa-play me-2"></i>Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: Crowd Shield -->
+                <div class="col-lg-6 col-md-12 reveal">
+                    <div class="glass-card project-card h-100 d-flex flex-column">
+                        <div class="project-img-box">
+                            <img src="assets/crowdshield.svg" alt="Crowd Shield Project Thumbnail" class="img-fluid project-img">
+                            <div class="project-overlay d-flex align-items-center justify-content-center gap-3">
+                                <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-icon-overlay" title="GitHub Code"><i class="fab fa-github"></i></a>
+                                <a href="#" class="btn btn-icon-overlay" title="Live Preview"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4 d-flex flex-column flex-grow-1">
+                            <h3 class="project-title text-white mb-2">Crowd Shield</h3>
+                            <p class="project-desc text-secondary-custom mb-3">
+                                Real-time Crowd Density Surveillance and Anomaly Detection system. Uses Deep Learning computer vision to estimate crowd counts in public venues and trigger safety alerts upon stampede risks.
+                            </p>
+                            <!-- Tech Stack Pills -->
+                            <div class="project-tech-tags d-flex flex-wrap gap-2 mb-4 mt-auto">
+                                <span class="tech-tag">TensorFlow</span>
+                                <span class="tech-tag">OpenCV</span>
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Flask</span>
+                                <span class="tech-tag">Bootstrap 5</span>
+                            </div>
+                            <!-- Card Action Buttons -->
+                            <div class="project-actions d-flex gap-2">
+                                <a href="https://github.com/Richa-Kadian/CrowdShield" target="_blank" rel="noopener" class="btn btn-glass-secondary btn-sm flex-fill">
+                                    <i class="fab fa-github me-2"></i>GitHub Repo
+                                </a>
+                                <a href="#" class="btn btn-glass-primary btn-sm flex-fill">
+                                    <i class="fas fa-play me-2"></i>Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+         ACHIEVEMENTS SECTION (ANIMATED COUNTERS)
+         ========================================== -->
+    <section id="achievements" class="section-padding">
+        <div class="container">
+            <div class="section-header text-center mb-5 reveal">
+                <span class="sub-heading">Milestones &amp; Numbers</span>
+                <h2 class="main-heading">Achievements</h2>
+                <div class="heading-line"></div>
+            </div>
+
+            <!-- Counter Cards Row -->
+            <div class="row g-4 justify-content-center">
+                <!-- Counter 1: Projects -->
+                <div class="col-lg-3 col-md-6 col-sm-6 reveal">
+                    <div class="glass-card counter-card p-4 text-center">
+                        <div class="counter-icon text-blue mb-3"><i class="fas fa-project-diagram fa-3x"></i></div>
+                        <h2 class="counter-value text-white mb-1"><span class="counter" data-target="15">0</span>+</h2>
+                        <p class="counter-label text-secondary-custom mb-0 font-weight-500">Projects Completed</p>
+                    </div>
+                </div>
+
+                <!-- Counter 2: Certifications -->
+                <div class="col-lg-3 col-md-6 col-sm-6 reveal">
+                    <div class="glass-card counter-card p-4 text-center">
+                        <div class="counter-icon text-purple mb-3"><i class="fas fa-certificate fa-3x"></i></div>
+                        <h2 class="counter-value text-white mb-1"><span class="counter" data-target="8">0</span>+</h2>
+                        <p class="counter-label text-secondary-custom mb-0 font-weight-500">Certifications Earned</p>
+                    </div>
+                </div>
+
+                <!-- Counter 3: Hackathons -->
+                <div class="col-lg-3 col-md-6 col-sm-6 reveal">
+                    <div class="glass-card counter-card p-4 text-center">
+                        <div class="counter-icon text-cyan mb-3"><i class="fas fa-trophy fa-3x"></i></div>
+                        <h2 class="counter-value text-white mb-1"><span class="counter" data-target="5">0</span>+</h2>
+                        <p class="counter-label text-secondary-custom mb-0 font-weight-500">Hackathons Participated</p>
+                    </div>
+                </div>
+
+                <!-- Counter 4: CGPA -->
+                <div class="col-lg-3 col-md-6 col-sm-6 reveal">
+                    <div class="glass-card counter-card p-4 text-center">
+                        <div class="counter-icon text-green mb-3"><i class="fas fa-star fa-3x"></i></div>
+                        <h2 class="counter-value text-white mb-1"><span class="counter-decimal" data-target="9.2">0.0</span></h2>
+                        <p class="counter-label text-secondary-custom mb-0 font-weight-500">CGPA Maintained</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+         CERTIFICATES SECTION
+         ========================================== -->
+    <section id="certificates" class="section-padding">
+        <div class="container">
+            <div class="section-header text-center mb-5 reveal">
+                <span class="sub-heading">Verified Credentials</span>
+                <h2 class="main-heading">Certifications &amp; Internships</h2>
+                <div class="heading-line"></div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Cert 1: Azure AI-900 -->
+                <div class="col-lg-3 col-md-6 col-sm-12 reveal">
+                    <div class="glass-card cert-card p-4 text-center h-100 d-flex flex-column align-items-center">
+                        <div class="cert-icon-frame mb-3">
+                            <img src="assets/azure_ai.png" alt="Microsoft Azure AI-900 Icon" class="img-fluid cert-img">
+                        </div>
+                        <h5 class="cert-title text-white mb-1">Microsoft Azure AI-900</h5>
+                        <p class="cert-issuer text-accent small mb-2">Microsoft Certified</p>
+                        <p class="cert-desc text-secondary-custom small mb-4">Demonstrated foundational knowledge of Machine Learning and AI concepts on Microsoft Azure cloud.</p>
+                        <button class="btn btn-glass-secondary btn-sm mt-auto open-cert-modal" data-title="Microsoft Azure AI-900" data-img="assets/azure_ai.png" data-issuer="Microsoft" data-date="2024">
+                            <i class="fas fa-eye me-1"></i>View Certificate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cert 2: Azure AZ-900 -->
+                <div class="col-lg-3 col-md-6 col-sm-12 reveal">
+                    <div class="glass-card cert-card p-4 text-center h-100 d-flex flex-column align-items-center">
+                        <div class="cert-icon-frame mb-3">
+                            <img src="assets/azure_pl300.png" alt="Microsoft Azure PL300 Icon" class="img-fluid cert-img">
+                        </div>
+                        <h5 class="cert-title text-white mb-1">Microsoft Azure PL300</h5>
+                        <p class="cert-issuer text-cyan small mb-2">Microsoft Certified</p>
+                        <p class="cert-desc text-secondary-custom small mb-4">Validated cloud computing fundamentals, Azure architecture, privacy, and cloud governance.</p>
+                        <button class="btn btn-glass-secondary btn-sm mt-auto open-cert-modal" data-title="Microsoft Azure PL300" data-img="assets/azure_pl300.png" data-issuer="Microsoft" data-date="2024">
+                            <i class="fas fa-eye me-1"></i>View Certificate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cert 3: Azure Data Fundamentals (DP-900) -->
+                <div class="col-lg-3 col-md-6 col-sm-12 reveal">
+                    <div class="glass-card cert-card p-4 text-center h-100 d-flex flex-column align-items-center">
+                        <div class="cert-icon-frame mb-3">
+                            <img src="assets/azure_dp.png" alt="Azure Data Fundamentals DP-900 Icon" class="img-fluid cert-img">
+                        </div>
+                        <h5 class="cert-title text-white mb-1">Azure Data Fundamentals</h5>
+                        <p class="cert-issuer text-purple small mb-2">Microsoft Certified (DP-900)</p>
+                        <p class="cert-desc text-secondary-custom small mb-4">Proficiency in core data concepts, relational &amp; non-relational database services in Azure.</p>
+                        <button class="btn btn-glass-secondary btn-sm mt-auto open-cert-modal" data-title="Azure Data Fundamentals (DP-900)" data-img="assets/azure_dp.png" data-issuer="Microsoft" data-date="2023">
+                            <i class="fas fa-eye me-1"></i>View Certificate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cert 4: SkillCraft Internship -->
+                <div class="col-lg-3 col-md-6 col-sm-12 reveal">
+                    <div class="glass-card cert-card p-4 text-center h-100 d-flex flex-column align-items-center">
+                        <div class="cert-icon-frame mb-3">
+                            <img src="assets/internship.png" alt="SkillCraft Internship Badge" class="img-fluid cert-img">
+                        </div>
+                        <h5 class="cert-title text-white mb-1">SkillCraft Internship</h5>
+                        <p class="cert-issuer text-pink small mb-2">Web Development Intern</p>
+                        <p class="cert-desc text-secondary-custom small mb-4">Completed 1-month intensive practical internship building responsive client-side applications.</p>
+                        <button class="btn btn-glass-secondary btn-sm mt-auto open-cert-modal" data-title="SkillCraft Technology Internship" data-img="assets/internship.png" data-issuer="SkillCraft Technology" data-date="2024">
+                            <i class="fas fa-eye me-1"></i>View Certificate
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+         CONTACT SECTION & VALIDATED FORM
+         ========================================== -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="section-header text-center mb-5 reveal">
+                <span class="sub-heading">Let's Connect</span>
+                <h2 class="main-heading">Contact Me</h2>
+                <div class="heading-line"></div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Contact Info Glass Cards Column -->
+                <div class="col-lg-5 col-md-12 reveal">
+                    <div class="d-flex flex-column gap-3 h-100">
+                        <!-- Card 1: GitHub -->
+                        <a href="https://github.com" target="_blank" rel="noopener" class="glass-card contact-info-card p-3 d-flex align-items-center text-decoration-none">
+                            <div class="contact-icon-box text-white me-3">
+                                <i class="fab fa-github fa-2x"></i>
+                            </div>
+                            <div>
+                                <h6 class="contact-card-title text-white mb-0">GitHub Profile</h6>
+                                <p class="contact-card-detail text-secondary-custom mb-0 small">github.com/Richa-Kadian</p>
+                            </div>
+                            <i class="fas fa-chevron-right text-muted ms-auto"></i>
+                        </a>
+
+                        <!-- Card 2: LinkedIn -->
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" class="glass-card contact-info-card p-3 d-flex align-items-center text-decoration-none">
+                            <div class="contact-icon-box text-blue me-3">
+                                <i class="fab fa-linkedin-in fa-2x"></i>
+                            </div>
+                            <div>
+                                <h6 class="contact-card-title text-white mb-0">LinkedIn Network</h6>
+                                <p class="contact-card-detail text-secondary-custom mb-0 small">linkedin.com/in/richa-kadian-7a1495332/</p>
+                            </div>
+                            <i class="fas fa-chevron-right text-muted ms-auto"></i>
+                        </a>
+
+                        <!-- Card 3: Email -->
+                        <a href="mailto:richakadian@example.com" class="glass-card contact-info-card p-3 d-flex align-items-center text-decoration-none">
+                            <div class="contact-icon-box text-pink me-3">
+                                <i class="fas fa-envelope fa-2x"></i>
+                            </div>
+                            <div>
+                                <h6 class="contact-card-title text-white mb-0">Email Address</h6>
+                                <p class="contact-card-detail text-secondary-custom mb-0 small">richakadian077@gmail.com</p>
+                            </div>
+                            <i class="fas fa-chevron-right text-muted ms-auto"></i>
+                        </a>
+
+                        <!-- Card 4: Location -->
+                        <div class="glass-card contact-info-card p-3 d-flex align-items-center">
+                            <div class="contact-icon-box text-green me-3">
+                                <i class="fas fa-map-marker-alt fa-2x"></i>
+                            </div>
+                            <div>
+                                <h6 class="contact-card-title text-white mb-0">Location</h6>
+                                <p class="contact-card-detail text-secondary-custom mb-0 small"> Haryana, India</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form Column -->
+                <div class="col-lg-7 col-md-12 reveal">
+                    <div class="glass-card p-4 p-md-5">
+                        <h4 class="text-white mb-3"><i class="fas fa-paper-plane text-accent me-2"></i>Send a Message</h4>
+                        <p class="text-secondary-custom small mb-4">Have a project in mind, an opportunity, or a viva question? Drop me a message below!</p>
+                        
+                        <!-- Contact Form with JavaScript Client Validation -->
+                        <form id="contact-form" novalidate>
+                            <div class="row g-3">
+                                <!-- Name Input -->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="contact-name" class="form-label text-white small">Your Full Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control glass-input" id="contact-name" placeholder="Richa Kadian" required>
+                                        <div class="error-msg" id="name-error">Please enter your name (at least 2 characters).</div>
+                                    </div>
+                                </div>
+                                <!-- Email Input -->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="contact-email" class="form-label text-white small">Your Email Address <span class="text-danger">*</span></label>
+                                        <input type="email" class="form-control glass-input" id="contact-email" placeholder="name@example.com" required>
+                                        <div class="error-msg" id="email-error">Please enter a valid email address.</div>
+                                    </div>
+                                </div>
+                                <!-- Subject Input -->
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="contact-subject" class="form-label text-white small">Subject <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control glass-input" id="contact-subject" placeholder="Project Inquiry / Job Opportunity" required>
+                                        <div class="error-msg" id="subject-error">Please provide a subject.</div>
+                                    </div>
+                                </div>
+                                <!-- Message Input -->
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="contact-message" class="form-label text-white small">Message <span class="text-danger">*</span></label>
+                                        <textarea class="form-control glass-input" id="contact-message" rows="4" placeholder="Hello Richa, I would like to discuss..." required></textarea>
+                                        <div class="error-msg" id="message-error">Please enter a message (at least 10 characters).</div>
+                                    </div>
+                                </div>
+                                <!-- Submit Button & Status Message -->
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-glass-primary w-100 py-3 ripple-btn" id="submit-btn">
+                                        <i class="fas fa-paper-plane me-2"></i>Send Message
+                                    </button>
+                                    <div id="form-status" class="mt-3 text-center d-none"></div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer class="footer-glass py-4 text-center">
+        <div class="container">
+            <p class="mb-1 text-white">Designed &amp; Developed by <strong>Richa Kadian</strong></p>
+            <p class="mb-0 text-muted small">&copy; <span id="current-year">2026</span> | All Rights Reserved</p>
+        </div>
+    </footer>
+
+
+    <!-- ==========================================
+         BACK TO TOP BUTTON
+         ========================================== -->
+    <button id="back-to-top" class="back-to-top-btn" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+
+    <!-- ==========================================
+         CERTIFICATE PREVIEW MODAL
+         ========================================== -->
+    <div class="modal fade" id="certModal" tabindex="-1" aria-labelledby="certModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-modal text-white">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title font-weight-700" id="certModalLabel">Certificate Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <img src="" id="modal-cert-img" alt="Certificate Preview" class="img-fluid rounded mb-3" style="max-height: 240px;">
+                    <h4 id="modal-cert-title" class="text-accent mb-1"></h4>
+                    <p id="modal-cert-issuer" class="text-secondary-custom mb-1"></p>
+                    <p id="modal-cert-date" class="text-muted small"></p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button type="button" class="btn btn-glass-secondary btn-sm" data-bs-dismiss="modal">Close Preview</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==========================================
+         JAVASCRIPT DEPENDENCIES
+         ========================================== -->
+    <!-- Bootstrap 5 JS Bundle (Includes Popper.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom Vanilla JavaScript Logic -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

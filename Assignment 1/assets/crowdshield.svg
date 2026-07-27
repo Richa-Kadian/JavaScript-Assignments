@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#31104b"/>
+    </linearGradient>
+    <linearGradient id="purpleGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <filter id="glow4" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" rx="16" fill="url(#bgGrad4)" />
+
+  <!-- Surveillance Reticle -->
+  <circle cx="400" cy="240" r="140" fill="none" stroke="rgba(168, 85, 247, 0.2)" stroke-width="2"/>
+  <circle cx="400" cy="240" r="100" fill="none" stroke="rgba(236, 72, 153, 0.3)" stroke-width="2" stroke-dasharray="10 5"/>
+  <circle cx="400" cy="240" r="60" fill="none" stroke="url(#purpleGlow)" stroke-width="3" filter="url(#glow4)"/>
+
+  <!-- Crosshairs -->
+  <line x1="230" y1="240" x2="570" y2="240" stroke="#a855f7" stroke-width="2" opacity="0.6"/>
+  <line x1="400" y1="70" x2="400" y2="410" stroke="#a855f7" stroke-width="2" opacity="0.6"/>
+
+  <!-- Crowd Bounding Boxes / People Nodes -->
+  <rect x="360" y="200" width="35" height="55" fill="none" stroke="#00f2fe" stroke-width="2" rx="4"/>
+  <circle cx="377" cy="212" r="6" fill="#00f2fe"/>
+
+  <rect x="410" y="215" width="35" height="55" fill="none" stroke="#ec4899" stroke-width="2" rx="4"/>
+  <circle cx="427" cy="227" r="6" fill="#ec4899"/>
+
+  <rect x="320" y="250" width="30" height="50" fill="none" stroke="#38bdf8" stroke-width="2" rx="4"/>
+
+  <!-- Title Text -->
+  <text x="400" y="420" font-family="'Poppins', sans-serif" font-weight="700" font-size="28" fill="#ffffff" text-anchor="middle" letter-spacing="2">CROWD SHIELD</text>
+  <text x="400" y="450" font-family="'Poppins', sans-serif" font-weight="400" font-size="14" fill="#a855f7" text-anchor="middle" letter-spacing="1">REAL-TIME CROWD ANALYTICS &amp; SURVEILLANCE</text>
+</svg>

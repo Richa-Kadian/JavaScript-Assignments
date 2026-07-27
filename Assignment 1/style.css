@@ -1,0 +1,1054 @@
+/* ==========================================================================
+   RICHA KADIAN | PERSONAL PORTFOLIO STYLESHEET
+   Theme: Deep Navy Dark Mode with Glassmorphism & Neon Glow Accents
+   Typography: Poppins (Google Fonts)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. DESIGN SYSTEM TOKENS & CSS VARIABLES
+   -------------------------------------------------------------------------- */
+:root {
+    /* Color Palette */
+    --bg-dark: #080c14;
+    --bg-dark-secondary: #0f172a;
+    --bg-navy-card: rgba(15, 23, 42, 0.65);
+    
+    /* Glassmorphism Fill & Borders */
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-bg-hover: rgba(255, 255, 255, 0.09);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-border-glow: rgba(56, 189, 248, 0.4);
+    
+    /* Accent Colors */
+    --accent-blue: #38bdf8;
+    --accent-blue-glow: rgba(56, 189, 248, 0.35);
+    --accent-purple: #a855f7;
+    --accent-purple-glow: rgba(168, 85, 247, 0.35);
+    --accent-pink: #ec4899;
+    --accent-cyan: #06b6d4;
+    --accent-green: #10b981;
+    --accent-orange: #f97316;
+    --accent-yellow: #eab308;
+    
+    /* Text Colors */
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    
+    /* Font Family & Weights */
+    --font-main: 'Poppins', sans-serif;
+    
+    /* Transitions & Shadows */
+    --transition-fast: 0.25s ease;
+    --transition-normal: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --shadow-glow-blue: 0 0 25px rgba(56, 189, 248, 0.3);
+    --shadow-glow-purple: 0 0 25px rgba(168, 85, 247, 0.3);
+}
+
+
+/* --------------------------------------------------------------------------
+   2. GLOBAL RESETS & GENERAL STYLES
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 5px;
+    border: 2px solid var(--bg-dark);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-blue);
+}
+
+/* Selection */
+::selection {
+    background: var(--accent-purple);
+    color: #ffffff;
+}
+
+/* Canvas Background */
+#particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Scroll Progress Bar */
+#scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3.5px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple), var(--accent-pink));
+    box-shadow: 0 0 10px var(--accent-blue);
+    z-index: 9999;
+    transition: width 0.1s linear;
+}
+
+
+/* --------------------------------------------------------------------------
+   3. GLASSMORPHISM CORE UTILITY CLASSES
+   -------------------------------------------------------------------------- */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-glass);
+    transition: var(--transition-normal);
+}
+
+.glass-card:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-glow);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), var(--shadow-glow-blue);
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.text-secondary-custom {
+    color: var(--text-secondary);
+}
+
+.text-accent { color: var(--accent-blue); }
+.text-purple { color: var(--accent-purple); }
+.text-pink { color: var(--accent-pink); }
+.text-cyan { color: var(--accent-cyan); }
+.text-green { color: var(--accent-green); }
+.text-orange { color: var(--accent-orange); }
+.text-yellow { color: var(--accent-yellow); }
+.text-red { color: #ef4444; }
+
+
+/* --------------------------------------------------------------------------
+   4. BUTTON STYLES & RIPPLE EFFECT
+   -------------------------------------------------------------------------- */
+.btn {
+    font-weight: 500;
+    border-radius: 12px;
+    padding: 10px 22px;
+    transition: var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.3px;
+}
+
+.btn-glass-primary {
+    background: linear-gradient(135deg, var(--accent-blue), #0284c7);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 4px 20px var(--accent-blue-glow);
+}
+.btn-glass-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(56, 189, 248, 0.5);
+    color: #ffffff;
+}
+
+.btn-glass-secondary {
+    background: var(--glass-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+}
+.btn-glass-secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+    transform: translateY(-3px);
+}
+
+.btn-glass-accent {
+    background: linear-gradient(135deg, var(--accent-purple), #7c3aed);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 4px 20px var(--accent-purple-glow);
+}
+.btn-glass-accent:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(168, 85, 247, 0.5);
+    color: #ffffff;
+}
+
+.btn-glass-outline {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.btn-glass-outline:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: #ffffff;
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+/* Ripple Click Animation */
+.ripple {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple-anim 0.6s linear;
+    pointer-events: none;
+}
+@keyframes ripple-anim {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   5. NAVIGATION BAR & LOGO STYLES
+   -------------------------------------------------------------------------- */
+.glass-nav {
+    background: rgba(8, 12, 20, 0.6);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 18px 0;
+    transition: var(--transition-normal);
+}
+
+.glass-nav.scrolled {
+    padding: 10px 0;
+    background: rgba(8, 12, 20, 0.92);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-bottom-color: rgba(56, 189, 248, 0.2);
+}
+
+/* RK Logo Badge */
+.logo-badge {
+    text-decoration: none;
+}
+.logo-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    box-shadow: 0 0 15px var(--accent-blue-glow);
+    transition: var(--transition-normal);
+}
+.logo-badge:hover .logo-box {
+    transform: rotate(6deg) scale(1.08);
+    box-shadow: 0 0 25px var(--accent-purple-glow);
+}
+.logo-name {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+}
+
+/* Nav Links */
+.navbar-nav .nav-link {
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 8px 16px !important;
+    position: relative;
+    transition: var(--transition-fast);
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--text-primary);
+}
+
+.navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after {
+    width: 60%;
+}
+
+.nav-btn-highlight {
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid var(--accent-blue-glow);
+    border-radius: 8px;
+    color: var(--accent-blue) !important;
+}
+.nav-btn-highlight::after {
+    display: none !important;
+}
+
+.custom-toggler {
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+.toggler-icon {
+    color: var(--accent-blue);
+    font-size: 1.2rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   6. HERO SECTION STYLES
+   -------------------------------------------------------------------------- */
+.hero-section {
+    min-height: 100vh;
+    padding-top: 130px;
+    padding-bottom: 70px;
+    position: relative;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 16px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid var(--accent-blue-glow);
+    border-radius: 30px;
+    color: var(--accent-blue);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-blue);
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 10px var(--accent-blue);
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+}
+
+.hero-subtitle {
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #ffffff 0%, var(--accent-blue) 50%, var(--accent-purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Typing Effect Container */
+.typing-container {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    min-height: 40px;
+}
+.typing-text {
+    color: var(--accent-blue);
+    text-shadow: 0 0 12px var(--accent-blue-glow);
+}
+.cursor {
+    display: inline-block;
+    width: 3px;
+    background-color: var(--accent-blue);
+    animation: blink 0.7s infinite;
+}
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.hero-description {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 580px;
+}
+
+/* Social Buttons */
+.social-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: var(--transition-normal);
+}
+
+.social-icon-btn:hover {
+    color: #ffffff;
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px var(--accent-blue-glow);
+}
+
+/* Profile Avatar Right Column Animation */
+.profile-avatar-wrapper {
+    position: relative;
+    display: inline-block;
+    padding: 20px;
+}
+
+.profile-glow-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    filter: blur(25px);
+    opacity: 0.55;
+    animation: floatGlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes floatGlow {
+    0% { transform: scale(0.95); opacity: 0.4; }
+    100% { transform: scale(1.05); opacity: 0.7; }
+}
+
+.profile-img-container {
+    position: relative;
+    width: 330px;
+    height: 330px;
+    border-radius: 50%;
+    padding: 8px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    box-shadow: var(--shadow-glass);
+    animation: floatAvatar 5s ease-in-out infinite;
+}
+
+@keyframes floatAvatar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--bg-dark);
+}
+
+/* Floating Badges */
+.floating-badge {
+    position: absolute;
+    padding: 8px 16px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    animation: floatBadge 4s ease-in-out infinite alternate;
+}
+
+.badge-top-right {
+    top: 20px;
+    right: -10px;
+}
+.badge-bottom-left {
+    bottom: 30px;
+    left: -10px;
+    animation-delay: 2s;
+}
+
+@keyframes floatBadge {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-10px); }
+}
+
+
+/* --------------------------------------------------------------------------
+   7. SECTION HEADINGS & REVEAL ANIMATIONS
+   -------------------------------------------------------------------------- */
+.section-padding {
+    padding: 100px 0;
+}
+
+.section-header .sub-heading {
+    color: var(--accent-blue);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.section-header .main-heading {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.heading-line {
+    width: 70px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+    margin: 12px auto 0;
+    border-radius: 2px;
+}
+
+/* Intersection Observer Reveal Class */
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* --------------------------------------------------------------------------
+   8. ABOUT ME SECTION STYLES
+   -------------------------------------------------------------------------- */
+.about-img-card {
+    border-radius: 24px;
+}
+
+.about-photo-frame {
+    width: 100%;
+    max-height: 380px;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 2px solid var(--glass-border);
+}
+
+.about-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-normal);
+}
+
+.about-img-card:hover .about-photo-frame img {
+    transform: scale(1.05);
+}
+
+.mini-info-card {
+    border-radius: 14px;
+    transition: var(--transition-normal);
+}
+.mini-info-card:hover {
+    transform: translateY(-4px);
+}
+.card-mini-title {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.card-mini-val {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+
+/* --------------------------------------------------------------------------
+   9. SKILLS SECTION STYLES
+   -------------------------------------------------------------------------- */
+.skill-card {
+    border-radius: 20px;
+    transition: var(--transition-normal);
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.skill-card:hover::before {
+    opacity: 1;
+}
+
+.skill-card:hover {
+    transform: translateY(-10px) scale(1.02);
+}
+
+.skill-icon {
+    transition: var(--transition-normal);
+}
+.skill-card:hover .skill-icon {
+    transform: scale(1.15) rotate(4deg);
+}
+
+.skill-name {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+}
+
+.skill-badge {
+    display: inline-block;
+    padding: 3px 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+
+/* --------------------------------------------------------------------------
+   10. EDUCATION ANIMATED TIMELINE STYLES
+   -------------------------------------------------------------------------- */
+.timeline-wrapper {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.timeline-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    background: linear-gradient(180deg, var(--accent-blue), var(--accent-purple), var(--accent-pink));
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 50px;
+    width: 50%;
+}
+
+.timeline-item.left-item {
+    left: 0;
+    padding-right: 45px;
+}
+
+.timeline-item.right-item {
+    left: 50%;
+    padding-left: 45px;
+}
+
+.timeline-dot {
+    position: absolute;
+    top: 20px;
+    width: 44px;
+    height: 44px;
+    background: var(--bg-dark);
+    border: 3px solid var(--accent-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-blue);
+    box-shadow: 0 0 15px var(--accent-blue-glow);
+    z-index: 2;
+    transition: var(--transition-normal);
+}
+
+.timeline-item.left-item .timeline-dot {
+    right: -22px;
+}
+
+.timeline-item.right-item .timeline-dot {
+    left: -22px;
+}
+
+.timeline-item:hover .timeline-dot {
+    background: var(--accent-blue);
+    color: #ffffff;
+    transform: scale(1.15);
+}
+
+.timeline-content {
+    border-radius: 20px;
+}
+
+.timeline-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    background: rgba(56, 189, 248, 0.15);
+    border-radius: 20px;
+    color: var(--accent-blue);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.timeline-title {
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+.timeline-subtitle {
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+.timeline-institution {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+
+/* --------------------------------------------------------------------------
+   11. PROJECTS SECTION STYLES
+   -------------------------------------------------------------------------- */
+.project-card {
+    border-radius: 24px;
+    overflow: hidden;
+    transition: var(--transition-normal);
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+}
+
+.project-img-box {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+    background: var(--bg-dark-secondary);
+}
+
+.project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-normal);
+}
+
+.project-card:hover .project-img {
+    transform: scale(1.08);
+}
+
+.project-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(8, 12, 20, 0.75);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    transition: var(--transition-normal);
+}
+
+.project-card:hover .project-overlay {
+    opacity: 1;
+}
+
+.btn-icon-overlay {
+    width: 48px;
+    height: 48px;
+    background: var(--glass-bg);
+    border: 1px solid #ffffff;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-normal);
+}
+
+.btn-icon-overlay:hover {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+.tech-tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 4px 12px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    color: var(--accent-blue);
+}
+
+
+/* --------------------------------------------------------------------------
+   12. ACHIEVEMENTS SECTION (COUNTERS)
+   -------------------------------------------------------------------------- */
+.counter-card {
+    border-radius: 20px;
+    transition: var(--transition-normal);
+}
+
+.counter-card:hover {
+    transform: translateY(-6px);
+}
+
+.counter-value {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+
+/* --------------------------------------------------------------------------
+   13. CERTIFICATES SECTION STYLES
+   -------------------------------------------------------------------------- */
+.cert-card {
+    border-radius: 20px;
+    transition: var(--transition-normal);
+}
+
+.cert-card:hover {
+    transform: translateY(-8px);
+}
+
+.cert-icon-frame {
+    width: 100px;
+    height: 100px;
+    border-radius: 20px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cert-img {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+
+/* --------------------------------------------------------------------------
+   14. CONTACT SECTION & VALIDATED FORM STYLES
+   -------------------------------------------------------------------------- */
+.contact-info-card {
+    border-radius: 16px;
+    transition: var(--transition-normal);
+}
+
+.contact-info-card:hover {
+    transform: translateX(6px);
+    background: var(--glass-bg-hover);
+    border-color: var(--accent-blue-glow);
+}
+
+.contact-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Glass Form Inputs */
+.glass-input {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: #ffffff !important;
+    border-radius: 12px !important;
+    padding: 12px 16px !important;
+    font-size: 0.95rem;
+    transition: var(--transition-fast);
+}
+
+.glass-input::placeholder {
+    color: var(--text-muted);
+}
+
+.glass-input:focus {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: var(--accent-blue) !important;
+    box-shadow: 0 0 15px var(--accent-blue-glow) !important;
+}
+
+.error-msg {
+    color: #ef4444;
+    font-size: 0.8rem;
+    margin-top: 4px;
+    display: none;
+}
+
+.glass-input.is-invalid {
+    border-color: #ef4444 !important;
+}
+
+.glass-input.is-invalid + .error-msg {
+    display: block;
+}
+
+
+/* --------------------------------------------------------------------------
+   15. FOOTER & BACK TO TOP BUTTON
+   -------------------------------------------------------------------------- */
+.footer-glass {
+    background: rgba(8, 12, 20, 0.85);
+    border-top: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+}
+
+.back-to-top-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    border: none;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 1.1rem;
+    box-shadow: 0 6px 20px var(--accent-blue-glow);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-normal);
+    z-index: 1000;
+}
+
+.back-to-top-btn.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px var(--accent-purple-glow);
+}
+
+/* Glass Modal */
+.glass-modal {
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+}
+
+
+/* --------------------------------------------------------------------------
+   16. RESPONSIVE MEDIA QUERIES
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+    .hero-title {
+        font-size: 2.8rem;
+    }
+    .profile-img-container {
+        width: 270px;
+        height: 270px;
+    }
+    
+    /* Timeline adjustments for mobile */
+    .timeline-line {
+        left: 30px;
+    }
+    .timeline-item {
+        width: 100%;
+        padding-left: 75px !important;
+        padding-right: 0 !important;
+    }
+    .timeline-item.right-item {
+        left: 0;
+    }
+    .timeline-dot {
+        left: 8px !important;
+        right: auto !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero-title {
+        font-size: 2.2rem;
+    }
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+    .typing-container {
+        font-size: 1.15rem;
+    }
+    .section-header .main-heading {
+        font-size: 2rem;
+    }
+    .hero-buttons {
+        flex-direction: column;
+    }
+    .hero-buttons .btn {
+        width: 100%;
+    }
+}

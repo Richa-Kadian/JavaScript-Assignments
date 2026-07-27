@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a002c"/>
+      <stop offset="50%" stop-color="#32004f"/>
+      <stop offset="100%" stop-color="#5c007a"/>
+    </linearGradient>
+    <linearGradient id="foodGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff7b00"/>
+      <stop offset="100%" stop-color="#ffae00"/>
+    </linearGradient>
+    <filter id="glow3" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" rx="16" fill="url(#bgGrad3)" />
+
+  <!-- Plate Circle -->
+  <circle cx="400" cy="240" r="130" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(255, 174, 0, 0.3)" stroke-width="4"/>
+  <circle cx="400" cy="240" r="100" fill="rgba(255, 255, 255, 0.08)" stroke="url(#foodGrad)" stroke-width="3" filter="url(#glow3)"/>
+
+  <!-- Chef Hat / Cloche Icon -->
+  <path d="M350,220 Q 350,170 400,170 Q 450,170 450,220 Z" fill="url(#foodGrad)" opacity="0.9"/>
+  <rect x="340" y="220" width="120" height="20" rx="5" fill="#ffffff"/>
+  <rect x="350" y="245" width="100" height="8" rx="4" fill="url(#foodGrad)"/>
+
+  <!-- AI Chat Bubbles Overlay -->
+  <g filter="url(#glow3)">
+    <rect x="180" y="140" width="140" height="50" rx="12" fill="rgba(255,255,255,0.15)" stroke="#c084fc" stroke-width="1.5"/>
+    <text x="250" y="170" font-family="'Poppins', sans-serif" font-size="12" fill="#ffffff" text-anchor="middle">AI Chatbot Active 🤖</text>
+
+    <rect x="480" y="270" width="150" height="50" rx="12" fill="rgba(255,255,255,0.15)" stroke="#ffae00" stroke-width="1.5"/>
+    <text x="555" y="300" font-family="'Poppins', sans-serif" font-size="12" fill="#ffffff" text-anchor="middle">Django Recipe Engine</text>
+  </g>
+
+  <!-- Title Text -->
+  <text x="400" y="420" font-family="'Poppins', sans-serif" font-weight="700" font-size="28" fill="#ffffff" text-anchor="middle" letter-spacing="2">SMART RECIPE FINDER</text>
+  <text x="400" y="450" font-family="'Poppins', sans-serif" font-weight="400" font-size="14" fill="#ffae00" text-anchor="middle" letter-spacing="1">AI-POWERED COOKING ASSISTANT</text>
+</svg>
