@@ -1,0 +1,49 @@
+body{
+    font-family: Arial, sans-serif;
+    background:#f2f2f2;
+}
+
+.container{
+    width:550px;
+    margin:30px auto;
+    background:white;
+    padding:25px;
+    box-shadow:0 0 10px gray;
+}
+
+input,
+select,
+textarea{
+
+    width:95%;
+    padding:8px;
+    margin:5px 0;
+}
+
+textarea{
+
+    resize:none;
+}
+
+button{
+
+    padding:10px;
+    margin-top:15px;
+    margin-right:10px;
+    cursor:pointer;
+}
+
+.error{
+
+    color:red;
+    font-size:14px;
+    margin-bottom:8px;
+}
+
+#output{
+
+    margin-top:15px;
+    border:1px solid #ccc;
+    padding:15px;
+    min-height:80px;
+}
