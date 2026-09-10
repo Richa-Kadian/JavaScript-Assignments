@@ -348,14 +348,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     /* ----------------------------------------------------------------------
-       9. CONTACT FORM CLIENT VALIDATION & FEEDBACK
-       - Validates input fields and displays dynamic success message.
+       9. CONTACT FORM CLIENT VALIDATION & ASYNC/PROMISE SUBMISSION
+       - Demonstrates ASYNC/AWAIT and PROMISE usage for viva presentation.
+       - Validates inputs and simulates an async API HTTP request with Promise.
        ---------------------------------------------------------------------- */
     const contactForm = document.getElementById('contact-form');
     const formStatus = document.getElementById('form-status');
 
+    // Helper function returning a PROMISE that resolves after a simulated delay
+    function simulateServerApiCall(formData) {
+        return new Promise((resolve, reject) => {
+            setTimeout(() => {
+                // Simulate successful API response (200 OK)
+                resolve({
+                    status: 200,
+                    message: "Message successfully transmitted to server!"
+                });
+            }, 1200);
+        });
+    }
+
     if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
+        // Event Listener attached to form using ASYNC callback
+        contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
             // Form Inputs
@@ -366,7 +381,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             let isValid = true;
 
-            // Name Validation
+            // Name Validation (At least 2 characters)
             if (nameInput.value.trim().length < 2) {
                 nameInput.classList.add('is-invalid');
                 isValid = false;
@@ -374,7 +389,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 nameInput.classList.remove('is-invalid');
             }
 
-            // Email Validation (Regex)
+            // Email Validation (Regex match)
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailRegex.test(emailInput.value.trim())) {
                 emailInput.classList.add('is-invalid');
@@ -391,7 +406,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 subjectInput.classList.remove('is-invalid');
             }
 
-            // Message Validation
+            // Message Validation (At least 10 characters)
             if (messageInput.value.trim().length < 10) {
                 messageInput.classList.add('is-invalid');
                 isValid = false;
@@ -399,27 +414,49 @@ document.addEventListener('DOMContentLoaded', () => {
                 messageInput.classList.remove('is-invalid');
             }
 
-            // Success Output
+            // If validation passes, handle submission asynchronously with ASYNC / AWAIT
             if (isValid) {
                 const submitBtn = document.getElementById('submit-btn');
                 submitBtn.disabled = true;
                 submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
 
-                setTimeout(() => {
+                try {
+                    // Collect Form Data into an object
+                    const payload = {
+                        name: nameInput.value.trim(),
+                        email: emailInput.value.trim(),
+                        subject: subjectInput.value.trim(),
+                        message: messageInput.value.trim()
+                    };
+
+                    // AWAIT the Promise resolution from the asynchronous simulated API call
+                    const response = await simulateServerApiCall(payload);
+
+                    // Update UI upon Promise resolution
                     submitBtn.disabled = false;
                     submitBtn.innerHTML = '<i class="fas fa-check me-2"></i>Message Sent!';
 
                     formStatus.classList.remove('d-none', 'text-danger');
                     formStatus.classList.add('text-success');
-                    formStatus.innerHTML = '<div class="alert alert-success bg-transparent border-success text-success text-center">Thank you, Richa has received your message! I will respond shortly.</div>';
+                    formStatus.innerHTML = `<div class="alert alert-success bg-transparent border-success text-success text-center">Thank you, Richa has received your message! (${response.message})</div>`;
 
                     contactForm.reset();
 
+                    // Reset button state after 5 seconds
                     setTimeout(() => {
                         submitBtn.innerHTML = '<i class="fas fa-paper-plane me-2"></i>Send Message';
                         formStatus.classList.add('d-none');
                     }, 5000);
-                }, 1200);
+
+                } catch (error) {
+                    // Handle rejected Promise or Async Errors
+                    console.error("Async Form Submission Error:", error);
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-paper-plane me-2"></i>Send Message';
+                    formStatus.classList.remove('d-none', 'text-success');
+                    formStatus.classList.add('text-danger');
+                    formStatus.innerHTML = '<div class="alert alert-danger bg-transparent border-danger text-danger text-center">Failed to send message. Please try again.</div>';
+                }
             }
         });
     }
@@ -453,6 +490,130 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 bsModal.show();
             });
+        });
+    }
+
+
+    /* ----------------------------------------------------------------------
+       11. SIGN IN MODAL ASYNC / AWAIT & PROMISE AUTHENTICATION DEMO
+       - Demonstrates real-world Promise resolution for User Login Authentication.
+       ---------------------------------------------------------------------- */
+    const togglePasswordBtn = document.getElementById('toggle-password-btn');
+    const passwordInput = document.getElementById('signin-password');
+    const togglePasswordIcon = document.getElementById('toggle-password-icon');
+
+    // Toggle Password Visibility
+    if (togglePasswordBtn && passwordInput && togglePasswordIcon) {
+        togglePasswordBtn.addEventListener('click', () => {
+            const isPassword = passwordInput.getAttribute('type') === 'password';
+            passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+            togglePasswordIcon.className = isPassword ? 'fas fa-eye-slash' : 'fas fa-eye';
+        });
+    }
+
+    // Check LOCALSTORAGE for saved email session on startup
+    const savedEmail = localStorage.getItem('portfolio_user_email');
+    const signinEmailInput = document.getElementById('signin-email');
+    if (savedEmail && signinEmailInput) {
+        signinEmailInput.value = savedEmail;
+    }
+
+    // Helper Function: Simulates asynchronous server authentication returning a PROMISE
+    function simulateAdminAuthentication(email, password) {
+        return new Promise((resolve, reject) => {
+            setTimeout(() => {
+                // Simulate backend validation logic
+                if (email && password.length >= 6) {
+                    resolve({
+                        authenticated: true,
+                        user: email.split('@')[0],
+                        token: "jwt_token_demo_987654321"
+                    });
+                } else {
+                    reject(new Error("Invalid credentials provided."));
+                }
+            }, 1500); // 1.5 second network latency simulation
+        });
+    }
+
+    const signinForm = document.getElementById('signin-form');
+    const signinStatus = document.getElementById('signin-status');
+
+    if (signinForm) {
+        // ASYNC Submit Handler
+        signinForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const emailField = document.getElementById('signin-email');
+            const passwordField = document.getElementById('signin-password');
+            const submitBtn = document.getElementById('signin-submit-btn');
+
+            let isValid = true;
+
+            // Email check
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(emailField.value.trim())) {
+                emailField.classList.add('is-invalid');
+                isValid = false;
+            } else {
+                emailField.classList.remove('is-invalid');
+            }
+
+            // Password check
+            if (passwordField.value.trim().length < 6) {
+                passwordField.classList.add('is-invalid');
+                isValid = false;
+            } else {
+                passwordField.classList.remove('is-invalid');
+            }
+
+            if (isValid) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Authenticating...';
+
+                try {
+                    // AWAIT asynchronous promise resolution
+                    const authResult = await simulateAdminAuthentication(emailField.value.trim(), passwordField.value.trim());
+
+                    // Save session data into LOCALSTORAGE if Remember Me is checked
+                    const rememberMe = document.getElementById('remember-me');
+                    if (rememberMe && rememberMe.checked) {
+                        localStorage.setItem('portfolio_user_email', emailField.value.trim());
+                        localStorage.setItem('portfolio_auth_token', authResult.token);
+                    } else {
+                        localStorage.removeItem('portfolio_user_email');
+                        localStorage.removeItem('portfolio_auth_token');
+                    }
+
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-check-circle me-2"></i>Signed In!';
+
+                    if (signinStatus) {
+                        signinStatus.classList.remove('d-none', 'text-danger');
+                        signinStatus.classList.add('text-success');
+                        signinStatus.innerHTML = `<div class="alert alert-success bg-transparent border-success text-success text-center">Welcome back, <strong>${authResult.user}</strong>! Authenticated via Promise.</div>`;
+                    }
+
+                    // Automatically close modal after 1.8s upon success
+                    setTimeout(() => {
+                        const signInModalEl = document.getElementById('signInModal');
+                        if (signInModalEl && window.bootstrap) {
+                            const modalInstance = bootstrap.Modal.getInstance(signInModalEl);
+                            if (modalInstance) modalInstance.hide();
+                        }
+                    }, 1800);
+
+                } catch (err) {
+                    // Handle Rejected Promise
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-sign-in-alt me-2"></i>Sign In Asynchronously';
+                    if (signinStatus) {
+                        signinStatus.classList.remove('d-none', 'text-success');
+                        signinStatus.classList.add('text-danger');
+                        signinStatus.innerHTML = `<div class="alert alert-danger bg-transparent border-danger text-danger text-center">${err.message}</div>`;
+                    }
+                }
+            }
         });
     }
 

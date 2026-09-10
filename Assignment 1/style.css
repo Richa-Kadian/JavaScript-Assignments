@@ -954,6 +954,30 @@ body {
     display: block;
 }
 
+.glass-input-addon {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--text-secondary);
+    border-radius: 12px;
+}
+
+.glass-checkbox {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid var(--glass-border) !important;
+}
+
+.glass-checkbox:checked {
+    background-color: var(--accent-purple) !important;
+    border-color: var(--accent-purple) !important;
+}
+
+.nav-btn-signin {
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+}
+
 
 /* --------------------------------------------------------------------------
    15. FOOTER & BACK TO TOP BUTTON
