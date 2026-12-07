@@ -1,0 +1,84 @@
+
+/* Main container */
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 25px;
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+  font-family: Arial, sans-serif;
+}
+
+/* Main heading */
+h1 {
+  font-size: 28px;
+  color: #333333;
+  margin-bottom: 20px;
+}
+
+/* Common button styling */
+button {
+  padding: 8px 14px;
+  margin: 5px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Fetch button */
+.fetch-btn {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+/* Add button */
+.add-btn {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+/* Update button */
+.update-btn {
+  background-color: #ffedd5;
+  color: #c2410c;
+}
+
+/* Delete button */
+.delete-btn {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+/* Button hover effect */
+button:hover {
+  opacity: 0.8;
+}
+
+/* Success and error message */
+.message {
+  color: #15803d;
+  font-size: 16px;
+  margin-top: 20px;
+}
+
+/* Product list heading */
+h2 {
+  font-size: 22px;
+  color: #333333;
+  margin-top: 25px;
+}
+
+/* Individual product */
+.product {
+  padding: 10px 0;
+  font-size: 15px;
+  color: #444444;
+}
+
+/* Horizontal line */
+hr {
+  border: none;
+  border-top: 1px solid #eeeeee;
+}
